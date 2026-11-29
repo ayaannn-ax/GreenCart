@@ -19,8 +19,9 @@ await connectDB()
 await connectCloudinary()
 
 
-//allowed multiple origins 
-const allowedOrigins = ['http://localhost:5173','https://greencart-mu-bice.vercel.app']
+const allowedOrigins = (
+    process.env.CLIENT_URLS || 'http://localhost:5173,https://greencart-mu-bice.vercel.app'
+).split(',').map((origin) => origin.trim()).filter(Boolean);
  
 //created endpoint that will verify the order
 app.post('/stripe', express.raw({type: 'application/json'}), stripeWebhooks)
